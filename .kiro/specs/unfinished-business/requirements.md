@@ -46,8 +46,14 @@ Requirements use EARS patterns. "The app" is the browser application.
 ## R7 Accessibility
 1. THE app SHALL be fully usable with the keyboard, with a visible focus indicator.
 2. THE text and controls SHALL meet WCAG AA contrast.
-3. WHILE the user prefers reduced motion, THE app SHALL NOT animate drifting, flicker or fog.
+3. WHILE the user prefers reduced motion, THE app SHALL NOT animate bobbing, flicker, fog, stars or the resolve animations.
 4. THE app SHALL expose every ghost, its level, timing and actions as plain text; decorative SVG SHALL be hidden from assistive technology.
 
 ## R8 Constraints
 1. THE app SHALL have no runtime or dev dependencies, no build step and no network calls.
+
+## R9 Atmosphere
+1. THE app SHALL paint the night sky over the full page height without a seam.
+2. WHEN a ghost is laid to rest or exorcised, THE app SHALL play a short leaving animation before the card is removed, unless the user prefers reduced motion.
+3. WHEN a room has no ghosts or the graveyard is empty, THE app SHALL show a quiet empty-state message.
+4. THE app SHALL work when served from a sub-path (relative asset paths).

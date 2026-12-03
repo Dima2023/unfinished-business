@@ -17,18 +17,23 @@
 
 * { box-sizing: border-box; }
 
-html { background: var(--night); }
+html {
+  min-height: 100%;
+  background-color: var(--night-2);
+  background-image:
+    radial-gradient(ellipse 60% 40% at 80% 0%, rgba(255, 200, 116, 0.10), transparent 70%),
+    radial-gradient(ellipse 80% 60% at 10% 100%, rgba(90, 110, 200, 0.14), transparent 70%),
+    linear-gradient(180deg, #070913 0%, var(--night) 40%, var(--night-2) 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
   color: var(--text);
   font: 1.0625rem/1.55 ui-serif, Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
-  background:
-    radial-gradient(ellipse 60% 40% at 80% 0%, rgba(255, 200, 116, 0.10), transparent 70%),
-    radial-gradient(ellipse 80% 60% at 10% 100%, rgba(90, 110, 200, 0.14), transparent 70%),
-    linear-gradient(180deg, #070913 0%, var(--night) 40%, var(--night-2) 100%);
-  background-attachment: fixed;
+  background: transparent;
   overflow-x: hidden;
 }
 
@@ -59,13 +64,42 @@ a { color: var(--candle); }
 }
 .skip-link:focus { top: 0.5rem; }
 
-/* Fog: three slow blurred clouds */
+/* Stars: two faint layers that twinkle slowly */
+.stars { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+.stars::before, .stars::after { content: ""; position: absolute; inset: 0; }
+.stars::before {
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 12%, rgba(255, 255, 255, 0.8), transparent 60%),
+    radial-gradient(1px 1px at 22% 30%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1.5px 1.5px at 37% 8%, rgba(255, 240, 210, 0.8), transparent 60%),
+    radial-gradient(1px 1px at 53% 22%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1.5px 1.5px at 71% 14%, rgba(255, 255, 255, 0.8), transparent 60%),
+    radial-gradient(1px 1px at 88% 34%, rgba(255, 240, 210, 0.6), transparent 60%),
+    radial-gradient(1px 1px at 94% 9%, rgba(255, 255, 255, 0.7), transparent 60%);
+  opacity: 0.55;
+  animation: twinkle 7s ease-in-out infinite alternate;
+}
+.stars::after {
+  background-image:
+    radial-gradient(1px 1px at 5% 46%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1.5px 1.5px at 17% 62%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 44% 40%, rgba(255, 240, 210, 0.6), transparent 60%),
+    radial-gradient(1px 1px at 63% 52%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1.5px 1.5px at 81% 58%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 92% 72%, rgba(255, 240, 210, 0.6), transparent 60%),
+    radial-gradient(1px 1px at 30% 82%, rgba(255, 255, 255, 0.5), transparent 60%);
+  opacity: 0.35;
+  animation: twinkle 11s ease-in-out -4s infinite alternate;
+}
+@keyframes twinkle { from { opacity: 0.2; } to { opacity: 0.65; } }
+
+/* Fog: three slow blurred clouds behind the content */
 .fog { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
 .fog i {
   position: absolute; width: 70vw; height: 40vh; border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(170, 185, 230, 0.13), transparent);
+  background: radial-gradient(closest-side, rgba(170, 185, 230, 0.11), transparent);
   filter: blur(30px);
-  animation: fog-drift 60s linear infinite alternate;
+  animation: fog-drift 60s ease-in-out infinite alternate;
 }
 .fog i:nth-child(1) { top: 55%; left: -20%; }
 .fog i:nth-child(2) { top: 20%; left: 40%; animation-duration: 80s; animation-delay: -20s; }
@@ -89,10 +123,16 @@ a { color: var(--candle); }
 /* Candle */
 .candle { overflow: visible; }
 .candle .wax { fill: #e9dcc0; }
-.candle .flame { fill: #ffb347; transform-origin: 20px 24px; animation: flicker 2.6s ease-in-out infinite; }
-.candle .flame-core { fill: #fff3c4; transform-origin: 20px 24px; animation: flicker 2.6s ease-in-out infinite reverse; }
+.candle .flame { fill: #ffb347; transform-origin: 20px 24px; animation: flicker 3.1s ease-in-out infinite; }
+.candle .flame-core { fill: #fff3c4; transform-origin: 20px 24px; animation: flicker 2.3s ease-in-out infinite reverse; }
 .candle .candle-glow { fill: rgba(255, 200, 116, 0.22); filter: blur(6px); animation: glow 3.4s ease-in-out infinite; }
-@keyframes flicker { 0%,100% { transform: scale(1, 1) rotate(0); } 30% { transform: scale(0.94, 1.06) rotate(-2deg); } 60% { transform: scale(1.04, 0.96) rotate(2deg); } }
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1) rotate(0); }
+  18% { transform: scale(0.97, 1.03) rotate(-1deg); }
+  37% { transform: scale(1.02, 0.97) rotate(1.2deg); }
+  55% { transform: scale(0.98, 1.04) rotate(-0.6deg); }
+  78% { transform: scale(1.01, 0.98) rotate(0.8deg); }
+}
 @keyframes glow { 0%,100% { opacity: 0.8; } 50% { opacity: 0.5; } }
 
 main { padding-bottom: 3rem; outline: none; }
@@ -146,8 +186,8 @@ input[type="checkbox"] { width: 1.3rem; height: 1.3rem; accent-color: var(--cand
 .ghosts { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }
 .ghost {
   --size: calc(56px + var(--level) * 17px);
-  --amp: calc(3px + var(--level) * 3px);
-  --speed: calc(18s - var(--level) * 2.8s);
+  --amp: calc(var(--level) * 2.4px);
+  --speed: calc(11s - var(--level) * 1.6s);
   display: flex; gap: 1rem; align-items: flex-start;
   background: color-mix(in srgb, var(--panel) 90%, transparent);
   border: 1px solid var(--panel-edge);
@@ -157,7 +197,12 @@ input[type="checkbox"] { width: 1.3rem; height: 1.3rem; accent-color: var(--cand
 }
 .ghost.level-4, .ghost.level-5 { border-color: #aab6ee; }
 .ghost.level-5 { border-color: var(--blood); box-shadow: 0 0 28px rgba(255, 154, 165, 0.25); }
-.ghost-art { flex: 0 0 var(--size); width: var(--size); animation: drift var(--speed) ease-in-out infinite alternate; }
+.ghost-art { flex: 0 0 var(--size); width: var(--size); position: relative; animation: bob var(--speed) ease-in-out infinite alternate; }
+.ghost.level-0 .ghost-art { animation: none; }  /* level 0 is perfectly still */
+/* Level 4-5: the ghost pushes out past the top-left corner of its card, and the card glows like a candle */
+.ghost.level-4 .ghost-art, .ghost.level-5 .ghost-art { translate: -22px -24px; }
+.ghost.level-4 { animation: candle-flicker 5.3s ease-in-out infinite; }
+.ghost.level-5 { animation: candle-flicker 3.7s ease-in-out infinite; }
 .ghost-svg {
   display: block; width: 100%; height: auto;
   opacity: calc(0.38 + var(--level) * 0.124);
@@ -181,9 +226,18 @@ input[type="checkbox"] { width: 1.3rem; height: 1.3rem; accent-color: var(--cand
 .ghost-svg .ghost-eye { fill: #0a0d1a; }
 .ghost-svg .ghost-smile { fill: none; stroke: #0a0d1a; stroke-width: 3; stroke-linecap: round; }
 
-@keyframes drift {
-  from { transform: translate(calc(var(--amp) * -1), calc(var(--amp) * 0.4)); }
-  to { transform: translate(var(--amp), calc(var(--amp) * -0.8)); }
+@keyframes bob {
+  from { transform: translate(calc(var(--amp) * -0.6), calc(var(--amp) * 0.5)) rotate(-1deg); }
+  to { transform: translate(calc(var(--amp) * 0.6), calc(var(--amp) * -1)) rotate(1deg); }
+}
+@keyframes candle-flicker {
+  0%, 100% { box-shadow: 0 0 18px rgba(255, 190, 100, 0.20), inset 0 0 12px rgba(255, 190, 100, 0.05); }
+  14% { box-shadow: 0 0 26px rgba(255, 190, 100, 0.34), inset 0 0 16px rgba(255, 190, 100, 0.09); }
+  31% { box-shadow: 0 0 20px rgba(255, 190, 100, 0.22), inset 0 0 12px rgba(255, 190, 100, 0.05); }
+  52% { box-shadow: 0 0 30px rgba(255, 190, 100, 0.38), inset 0 0 18px rgba(255, 190, 100, 0.10); }
+  73% { box-shadow: 0 0 22px rgba(255, 190, 100, 0.26), inset 0 0 14px rgba(255, 190, 100, 0.07); }
+  88% { box-shadow: 0 0 28px rgba(255, 190, 100, 0.33), inset 0 0 16px rgba(255, 190, 100, 0.08); }
+}
 }
 @keyframes spook { 0%, 100% { opacity: 1; } 46% { opacity: 1; } 48% { opacity: 0.55; } 50% { opacity: 1; } 78% { opacity: 0.7; } 80% { opacity: 1; } }
 
@@ -223,6 +277,37 @@ dialog::backdrop { background: rgba(3, 4, 10, 0.75); }
   .site-header nav { margin-left: 0; }
 }
 
+/* Resolving: rest = the ghost rises and dissolves; exorcise = it shrinks into a smoke puff */
+.ghost.leaving { pointer-events: none; }
+.ghost.leaving-rest { animation: card-fade 0.9s ease-in forwards; }
+.ghost.leaving-rest .ghost-art { animation: rise 0.9s ease-in forwards; }
+.ghost.leaving-exorcise { animation: card-fade 0.85s ease-in forwards; }
+.ghost.leaving-exorcise .ghost-art { animation: shrink 0.6s ease-in forwards; }
+.puff {
+  position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(205, 210, 232, 0.85), rgba(205, 210, 232, 0) 70%);
+  opacity: 0; animation: puff 0.75s ease-out 0.3s forwards;
+}
+@keyframes card-fade { 0%, 60% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-8px); } }
+@keyframes rise {
+  0% { transform: translateY(0) scale(1); opacity: 1; filter: blur(0); }
+  100% { transform: translateY(-80px) scale(1.12); opacity: 0; filter: blur(5px); }
+}
+@keyframes shrink { 0% { transform: scale(1) rotate(0); opacity: 1; } 100% { transform: scale(0.04) rotate(-20deg); opacity: 0; } }
+@keyframes puff {
+  0% { transform: translate(0, 0) scale(0.3); opacity: 0; }
+  35% { opacity: 0.9; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(2.2); opacity: 0; }
+}
+
+/* Empty states */
+.empty { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+.empty-candle { opacity: 0.9; }
+.empty-candle .wax { fill: #cfc3a6; }
+.empty-candle .flame { fill: #ffb347; transform-origin: 20px 24px; animation: flicker 3.4s ease-in-out infinite; }
+.empty-candle .flame-core { fill: #fff3c4; transform-origin: 20px 24px; animation: flicker 2.5s ease-in-out infinite reverse; }
+.empty-candle .candle-glow { fill: rgba(255, 200, 116, 0.18); filter: blur(6px); }
+
 /* Reduced motion: no drifting, no flicker, no fog movement. Urgency is still shown by size, glow and text. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -235,3 +320,4 @@ dialog::backdrop { background: rgba(3, 4, 10, 0.75); }
 }
 .level-line { flex-wrap: wrap; }
 .level-line span:last-child { white-space: nowrap; }
+.empty[hidden] { display: none; }

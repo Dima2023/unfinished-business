@@ -21,6 +21,7 @@ const state = {
   undoTimer: null,
   signature: '',
   view: 'room',
+  busy: false,
 };
 
 const dateFmt = new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
@@ -134,6 +135,7 @@ function renderGraveyard() {
 }
 
 function render(now = Date.now(), force = false) {
+  if (state.busy && !force) return; // do not rebuild cards while one is animating away
   const sig = signatureFor(now);
   if (!force && sig === state.signature) return;
   state.signature = sig;
@@ -183,15 +185,48 @@ function focusNextGhost(index) {
   else $('summon-text').focus();
 }
 
-function applyChange(item, next, message) {
-  const now = Date.now();
-  const index = [...$('ghosts').children].findIndex((li) => li.getAttribute('data-id') === item.id);
-  state.undo = { before: item, at: now };
-  state.items = replaceById(state.items, next);
-  persist();
-  render(now, true);
-  showToast(message);
-  focusNextGhost(Math.max(0, index));
+const reducedMotion = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LEAVE_MS = { rest: 900, exorcise: 850 };
+
+/** Plays the leaving animation on a card (skipped for reduced motion). State changes only afterwards, so Undo restores a normal card. */
+async function playLeaving(id, kind) {
+  const li = document.querySelector(`[data-id="${CSS.escape(id)}"]`);
+  if (!li || reducedMotion()) return;
+  if (kind === 'exorcise') {
+    const art = li.querySelector('.ghost-art');
+    const box = li.getBoundingClientRect();
+    const a = art.getBoundingClientRect();
+    li.style.position = 'relative';
+    for (let n = 0; n < 6; n++) {
+      const angle = (n / 6) * Math.PI * 2 + 0.4;
+      li.append(h('i', {
+        class: 'puff',
+        'aria-hidden': 'true',
+        style: `left:${a.left - box.left + a.width / 2}px;top:${a.top - box.top + a.height / 2}px;--dx:${Math.round(Math.cos(angle) * 34)}px;--dy:${Math.round(Math.sin(angle) * 26 - 12)}px;animation-delay:${0.3 + n * 0.03}s`,
+      }));
+    }
+  }
+  li.classList.add('leaving', `leaving-${kind}`);
+  await new Promise((resolve) => setTimeout(resolve, LEAVE_MS[kind]));
+}
+
+async function applyChange(item, next, message, leaving) {
+  if (state.busy) return;
+  state.busy = true;
+  try {
+    const index = [...$('ghosts').children].findIndex((li) => li.getAttribute('data-id') === item.id);
+    if (leaving) await playLeaving(item.id, leaving);
+    const now = Date.now();
+    state.undo = { before: item, at: now };
+    state.items = replaceById(state.items, next);
+    persist();
+    state.busy = false;
+    render(now, true);
+    showToast(message);
+    focusNextGhost(Math.max(0, index));
+  } finally {
+    state.busy = false;
+  }
 }
 
 function findItem(id) {
@@ -218,7 +253,7 @@ $('ghosts').addEventListener('click', (ev) => {
   if (!item) return;
   const now = Date.now();
   switch (btn.getAttribute('data-action')) {
-    case 'rest': applyChange(item, layToRest(item, now), `Laid to rest: ${item.text}.`); break;
+    case 'rest': applyChange(item, layToRest(item, now), `Laid to rest: ${item.text}.`, 'rest'); break;
     case 'snooze': applyChange(item, snooze(item, now), `Not tonight: ${item.text} will return tomorrow morning.`); break;
     case 'exorcise': openExorcise(item); break;
     default: break;
@@ -250,7 +285,7 @@ dialog.addEventListener('close', () => {
   const current = findItem(item.id);
   if (!current || current.status !== 'open') return;
   try {
-    applyChange(current, exorcise(current, Date.now(), reason), `Exorcised: ${current.text}.`);
+    applyChange(current, exorcise(current, Date.now(), reason), `Exorcised: ${current.text}.`, 'exorcise');
   } catch {
     announce('An exorcism needs a reason.');
   }

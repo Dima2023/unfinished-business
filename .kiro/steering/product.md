@@ -12,4 +12,4 @@ A haunted reminder web app for Kiroween 2026 (Costume Contest). It is also a pro
 - "Not tonight" snoozes (pushes the trigger, raises the snooze counter). Undo lasts 10 seconds.
 - Privacy: data stays in the browser (localStorage). No accounts, servers or analytics. JSON export/import with a schema version; invalid files are rejected and nothing is overwritten.
 - Original look only: system fonts, CSS/SVG art drawn in this repo, no third-party characters.
-- Accessibility is a feature: keyboard-only use, visible focus, WCAG AA contrast, `prefers-reduced-motion` turns off drifting and flicker, every ghost is readable as plain text.
+- Accessibility is a feature: keyboard-only use, visible focus, WCAG AA contrast, `prefers-reduced-motion` turns off bobbing and flicker, every ghost is readable as plain text.

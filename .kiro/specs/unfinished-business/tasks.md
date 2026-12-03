@@ -18,3 +18,12 @@
 - [x] 6. Agent hooks (run tests, sync README)
 - [x] 7. README: run, test, Kiro usage
 - [x] 8. Browser check: summon, undo, exorcise, graveyard, invalid import rejected
+- [x] 9. Polish pass (judges)
+  - [x] 9.1 Night sky on `html`, full page height, no seam
+  - [x] 9.2 Stars and three CSS fog layers behind content, `pointer-events: none`
+  - [x] 9.3 Level-scaled bobbing (level 0 still); level 4-5 overflow the card corner and candle-flicker glow (R3.2)
+  - [x] 9.4 Lay to rest: rise and dissolve; exorcise: shrink with smoke puff; skipped under reduced motion; state changes after the animation so Undo restores a normal card (R4.5, R7.3)
+  - [x] 9.5 Empty states with a drawn candle; "No one rests here yet."
+  - [x] 9.6 Subtler header flame flicker
+  - [x] 9.7 Relative asset paths for GitHub Pages under a sub-path
+  - [x] 9.8 Inline SVG favicon, meta description, Open Graph title and description
