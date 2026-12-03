@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Run tests when core or tests change",
+      "trigger": "PostFileSave",
+      "description": "Runs the Node test suite whenever a file in src/core or tests is saved.",
+      "matcher": "(src/core|tests)/.*\\.js$",
+      "action": {
+        "type": "command",
+        "command": "node --test"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Keep README features in sync with UI",
+      "trigger": "PostFileSave",
+      "description": "Asks the agent to update the README feature list when UI code changes.",
+      "matcher": "src/ui/.*\\.js$",
+      "action": {
+        "type": "agent",
+        "prompt": "A file in src/ui was saved. Compare what the UI now offers (buttons, views, settings, shortcuts) with the \"Features\" list in README.md. Update the list so it matches exactly, without touching other sections. If nothing changed for users, do nothing."
+      }
+    }
+  ]
+}
