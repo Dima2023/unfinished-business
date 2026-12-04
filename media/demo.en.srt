@@ -1,0 +1,80 @@
+1
+00:00:00,047 --> 00:00:05,054
+Kiroween 2026 — a haunted reminder app, built with Kiro
+
+2
+00:00:07,331 --> 00:00:11,336
+Every unfinished intention becomes a ghost. The room starts quiet.
+
+3
+00:00:13,471 --> 00:00:17,473
+Plain-language time: “tomorrow 9am” is parsed and previewed before you summon.
+
+4
+00:00:17,569 --> 00:00:21,075
+Summoned. A quiet ghost waits for its time.
+
+5
+00:00:23,620 --> 00:00:28,132
+Words it doesn't understand? It says so — and haunts you next time you open the app.
+
+6
+00:00:30,393 --> 00:00:33,911
+The Vault: data stays in your browser. Import a backup — invalid files change nothing.
+
+7
+00:00:35,148 --> 00:00:37,651
+Imported demo ghosts from a JSON backup.
+
+8
+00:00:38,528 --> 00:00:43,548
+Haunt level 0–5 = urgency. The longer you ignore it, the louder it haunts you.
+
+9
+00:00:45,083 --> 00:00:49,105
+Loud ghosts float out of their cards and whisper. Quiet ones wait.
+
+10
+00:00:50,007 --> 00:00:51,510
+Done? Lay it to rest.
+
+11
+00:00:51,611 --> 00:00:54,124
+It rises and dissolves.
+
+12
+00:00:55,770 --> 00:00:58,777
+Dropping it? Exorcise it — with an honest reason for the gravestone.
+
+13
+00:00:58,838 --> 00:01:00,846
+Changed your mind? Undo within 10 seconds (or Ctrl+Z).
+
+14
+00:01:00,935 --> 00:01:03,948
+Undone — the ghost is back.
+
+15
+00:01:04,801 --> 00:01:09,810
+The graveyard: what you finished, what you let go, and how long it took.
+
+16
+00:01:10,768 --> 00:01:15,772
+With “reduce motion” on, every ghost stands still and all text stays readable.
+
+17
+00:01:21,713 --> 00:01:26,722
+Built with Kiro: steering files, agent hooks and a full spec live in the repo’s .kiro folder.
+
+18
+00:01:30,117 --> 00:01:35,125
+Spec-driven: requirements → design → tasks, written and implemented with Kiro.
+
+19
+00:01:35,149 --> 00:01:40,158
+A hook runs the tests on every core change: 42 of 42 pass. Zero dependencies.
+
+20
+00:01:40,164 --> 00:01:45,172
+Try it: dima2023.github.io/unfinished-business
+
